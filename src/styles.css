@@ -1,0 +1,375 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --font-sans: "DM Sans", sans-serif;
+  --font-heading: "Outfit", sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-hero: var(--hero);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+}
+:root {
+  --radius: 8px;
+  --background: oklch(0.985 0.003 110);
+  --foreground: oklch(0.25 0.015 150);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.58 0.21 29);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.017 140);
+  --muted: oklch(0.96 0.006 110);
+  --muted-foreground: oklch(0.52 0.012 145);
+  --accent: oklch(0.94 0.025 65);
+  --destructive: oklch(0.53 0.2 25);
+  --border: oklch(0.91 0.01 130);
+  --success: oklch(0.42 0.1 150);
+  --success-soft: oklch(0.95 0.028 150);
+  --hero: oklch(0.94 0.025 145);
+  --ink: oklch(0.25 0.015 150);
+  --ink-foreground: oklch(0.98 0.002 100);
+  --shadow-soft: 0 6px 24px oklch(0.25 0.015 150 / 0.05);
+}
+@layer base {
+  * {
+    border-color: var(--border);
+    letter-spacing: 0;
+  }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+@layer components {
+  .page-width {
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: 28px;
+  }
+  .brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 25px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .brand-icon {
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+  .app-header {
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+    height: 86px;
+  }
+  .app-header .page-width {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 15px;
+    color: var(--muted-foreground);
+  }
+  .nav-link.active {
+    color: var(--primary);
+  }
+  .hero-band {
+    position: relative;
+    background: var(--hero);
+    overflow: hidden;
+    min-height: 420px;
+    border-radius: 8px;
+  }
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    padding: 56px 44px;
+    max-width: 53%;
+  }
+  .hero-title {
+    font-size: 52px;
+    line-height: 1.08;
+    font-weight: 650;
+  }
+  .eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--success-soft);
+    color: var(--success);
+  }
+  .section-title {
+    font-size: 27px;
+    line-height: 1.25;
+  }
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+  }
+  .product-image {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: 75% center;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 6px;
+    color: var(--foreground);
+    font: inherit;
+    font-weight: 400;
+    min-height: 44px;
+  }
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+  }
+  .panel {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 24px;
+    border-radius: 8px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 70px 20px;
+    color: var(--muted-foreground);
+  }
+  .mobile-nav {
+    display: none;
+  }
+  .admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    border-bottom: 1px solid var(--border);
+    padding-block: 16px;
+  }
+  .status-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .status-step {
+    padding: 5px 8px;
+    border-radius: 4px;
+    background: var(--muted);
+    font-size: 10px;
+    color: var(--muted-foreground);
+  }
+  .status-step.done {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+  .auth-layout {
+    max-width: 460px;
+    margin: 45px auto;
+    padding-inline: 20px;
+  }
+  .footer-band {
+    border-top: 1px solid var(--border);
+    margin-top: 70px;
+    padding-block: 32px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+  .stat {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 20px;
+    border-radius: 6px;
+  }
+  .stat strong {
+    display: block;
+    font-size: 30px;
+    font-family: var(--font-heading);
+  }
+  @media (max-width: 767px) {
+    .page-width {
+      padding-inline: 18px;
+    }
+    .app-header {
+      height: 70px;
+    }
+    .brand {
+      font-size: 21px;
+    }
+    .desktop-nav {
+      display: none;
+    }
+    .hero-band {
+      min-height: 440px;
+    }
+    .hero-photo {
+      object-position: 72% bottom;
+      height: 225px;
+      top: auto;
+    }
+    .hero-copy {
+      padding: 27px 24px;
+      max-width: 100%;
+    }
+    .hero-title {
+      font-size: 37px;
+      max-width: 310px;
+    }
+    .hero-copy p {
+      max-width: 280px;
+    }
+    .hero-copy .hero-actions {
+      margin-top: 18px;
+    }
+    .app-header .page-width {
+      gap: 8px;
+    }
+    .app-header .brand {
+      font-size: 18px;
+      gap: 6px;
+    }
+    .app-header .brand-icon {
+      width: 30px;
+      height: 30px;
+    }
+    .app-header .brand-word {
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .app-header .brand-word > span:last-child {
+      font-size: 7px;
+    }
+    .hero-title {
+      font-size: 34px;
+    }
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      z-index: 20;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 9px 4px max(9px, env(safe-area-inset-bottom));
+    }
+    .mobile-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: var(--muted-foreground);
+    }
+    .mobile-nav a.active {
+      color: var(--primary);
+    }
+    body {
+      padding-bottom: 70px;
+    }
+    .footer-band {
+      margin-top: 40px;
+    }
+    .section-title {
+      font-size: 24px;
+    }
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      scroll-behavior: auto;
+      transition: none !important;
+    }
+  }
+}
